@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLACKBYTE | ПК Клуб</title>
+    <meta
+      name="description"
+      content="BLACKBYTE — современный ПК-клуб: игровые зоны, VIP-комнаты, турниры и бронирование онлайн."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Orbitron:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <header class="header">
+      <div class="container nav-wrap">
+        <a href="#" class="logo">BLACK<span>BYTE</span></a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#rates">Тарифы</a></li>
+            <li><a href="#booking">Бронирование</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="tag">24/7 GAMING SPACE</p>
+            <h1>Компьютерный клуб для игр, тренировок и турниров</h1>
+            <p class="hero-text">
+              Мощные ПК, комфортные кресла, быстрый интернет и отдельные зоны для командной игры.
+              Бронируй место за минуту.
+            </p>
+            <a href="#booking" class="btn">Забронировать сейчас</a>
+          </div>
+          <div class="hero-card">
+            <p class="hero-card-title">Сейчас в клубе</p>
+            <div class="stats">
+              <div>
+                <h3 id="freePlaces">--</h3>
+                <p>Свободных мест</p>
+              </div>
+              <div>
+                <h3>1 Gbps</h3>
+                <p>Скорость сети</p>
+              </div>
+              <div>
+                <h3>RTX</h3>
+                <p>Топ-сборки</p>
+              </div>
+            </div>
+            <p class="status" id="clubStatus">Обновляем информацию о загрузке клуба...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section">
+        <div class="container">
+          <h2>Что есть в клубе</h2>
+          <div class="cards">
+            <article class="card">
+              <h3>Стандарт-зона</h3>
+              <p>Игровые ПК с RTX 4060/4070, 240 Гц мониторы, шумоподавляющие гарнитуры.</p>
+            </article>
+            <article class="card">
+              <h3>VIP-комнаты</h3>
+              <p>Приватное пространство для команды, стримов или буткемпа до 5 человек.</p>
+            </article>
+            <article class="card">
+              <h3>Консоль-зона</h3>
+              <p>PS5 + OLED TV, удобные диваны, пакеты для кооператива и вечерних сессий.</p>
+            </article>
+            <article class="card">
+              <h3>Турниры</h3>
+              <p>Еженедельные любительские турниры с призами и рейтингом игроков клуба.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="rates" class="section">
+        <div class="container">
+          <h2>Тарифы</h2>
+          <div class="rates-grid" id="rateCards"></div>
+        </div>
+      </section>
+
+      <section id="booking" class="section">
+        <div class="container booking-wrap">
+          <div>
+            <h2>Бронирование</h2>
+            <p class="muted">
+              Выбери зону, дату и интервал времени. Стоимость посчитается автоматически.
+            </p>
+            <form id="bookingForm" class="booking-form">
+              <label>
+                Имя
+                <input type="text" id="name" required placeholder="Например, Артем" />
+              </label>
+
+              <label>
+                Телефон
+                <input type="tel" id="phone" required placeholder="+7 (___) ___-__-__" />
+              </label>
+
+              <label>
+                Зона
+                <select id="zone" required>
+                  <option value="standard">Стандарт</option>
+                  <option value="vip">VIP-комната</option>
+                  <option value="console">Консоль</option>
+                </select>
+              </label>
+
+              <label>
+                Дата
+                <input type="date" id="bookingDate" required />
+              </label>
+
+              <div class="time-row">
+                <label>
+                  С какого времени
+                  <input type="time" id="startTime" value="12:00" required />
+                </label>
+                <label>
+                  До какого времени
+                  <input type="time" id="endTime" value="14:00" required />
+                </label>
+              </div>
+
+              <p class="muted" id="durationInfo">Длительность: 2 ч</p>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="snacks" />
+                Добавить снек-пак (+250 ₽)
+              </label>
+
+              <div class="total-box">
+                <span>Итого:</span>
+                <strong id="totalPrice">0 ₽</strong>
+              </div>
+
+              <button type="submit" class="btn">Отправить заявку</button>
+              <p id="formMessage" class="form-message" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="bookings-panel">
+            <h3>Последние заявки</h3>
+            <ul id="bookingsList" class="bookings-list"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section id="contacts" class="section">
+        <div class="container contacts">
+          <h2>Контакты</h2>
+          <p>Москва, ул. Киберспорт, 17</p>
+          <p>+7 (999) 555-44-33</p>
+          <p>Работаем: круглосуточно</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© 2026 BLACKBYTE PC CLUB</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
